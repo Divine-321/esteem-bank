@@ -34,23 +34,22 @@ const solutions = [
 
 export default function SolutionsSection() {
   return (
-    <section className="bg-white py-12 sm:py-14 lg:py-16">
+    <section className="bg-white py-16 sm:py-20 lg:py-24">
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto mb-8 max-w-3xl text-center sm:mb-10">
-          <h2 className="text-2xl font-bold text-[#000066] sm:text-3xl lg:text-4xl">
+        <div className="mx-auto mb-12 max-w-3xl text-center">
+          <h2 className="text-3xl font-bold text-[#000066] sm:text-4xl">
             Our Solutions
           </h2>
-
-          <p className="mt-4 text-sm font-semibold text-[#000066] sm:mt-6 sm:text-base">
+          <p className="mt-4 text-base font-semibold text-[#000066]">
             Everything you need to manage, grow, and protect your finances.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-4">
           {solutions.map((item, index) => (
             <div
               key={index}
-              className="relative min-h-[220px] overflow-hidden rounded-xl border border-[#efd89a] bg-white p-5 sm:min-h-[230px] lg:p-6"
+              className="relative min-h-[320px] overflow-hidden rounded-2xl border border-[#efd89a] bg-white p-8"
             >
               <Image
                 src={item.bg}
@@ -59,25 +58,25 @@ export default function SolutionsSection() {
                 className="pointer-events-none object-contain object-center opacity-10"
               />
 
-              <div className="relative z-10 flex min-h-[180px] flex-col sm:min-h-[185px]">
+              <div className="relative z-10 flex h-full min-h-[260px] flex-col">
                 <Image
                   src={item.icon}
                   alt={item.title}
-                  width={46}
-                  height={46}
-                  className="mb-6 h-8 w-8 object-contain sm:h-9 sm:w-9"
+                  width={56}
+                  height={56}
+                  className="mb-8 h-12 w-12 object-contain"
                 />
 
-                <h3 className="mb-3 text-sm font-bold text-[#000066] sm:text-base">
+                <h3 className="mb-4 text-base font-bold text-[#000066]">
                   {item.title}
                 </h3>
 
-                <p className="max-w-[260px] text-sm leading-5 text-[#000066]">
+                <p className="text-sm leading-6 text-[#000066]">
                   {item.description}
                 </p>
 
-                <button className="absolute bottom-0 right-0 flex h-8 w-8 items-center justify-center rounded-full border border-[#000066] text-[#000066] transition hover:bg-[#000066] hover:text-white sm:h-9 sm:w-9">
-                  <ArrowRight size={18} />
+                <button className="absolute bottom-0 right-0 flex h-10 w-10 items-center justify-center rounded-full border border-[#000066] text-[#000066] transition hover:bg-[#000066] hover:text-white">
+                  <ArrowRight size={20} />
                 </button>
               </div>
             </div>

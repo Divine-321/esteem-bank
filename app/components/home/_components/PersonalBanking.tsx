@@ -75,7 +75,7 @@ export default function PersonalBanking() {
 
               {/* Title — fixed height prevents misalignment when text wraps */}
               <div className="relative z-10">
-                <h3 className="h-[72px] text-2xl font-light leading-snug">
+                <h3 className="h-[72px] text-2xl font-medium leading-snug">
                   {account.titleParts.map((part, j) =>
                     part.gold ? (
                       <span key={j} className="text-[#F5C842]">{part.text}</span>
