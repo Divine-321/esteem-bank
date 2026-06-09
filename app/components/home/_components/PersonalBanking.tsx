@@ -56,11 +56,13 @@ export default function PersonalBanking() {
         </div>
 
         {/* Cards */}
-        <div className="mt-14 grid gap-8 md:grid-cols-2 xl:grid-cols-3">
+        <div className="mt-14 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
           {accounts.map((account, i) => (
             <div
               key={i}
-              className="relative flex flex-col overflow-hidden rounded-2xl bg-[#24206f] p-8 text-white shadow-xl"
+              className={`relative flex flex-col overflow-hidden rounded-2xl bg-[#23206f] p-8 text-white shadow-xl ${
+                i === accounts.length - 1 ? "md:col-span-2 lg:col-span-1" : ""
+              }`}
             >
               {/* Background gif */}
               <Image
@@ -71,24 +73,26 @@ export default function PersonalBanking() {
                 className="pointer-events-none object-cover object-center opacity-20"
               />
 
-              {/* Title + description */}
+              {/* Title — fixed height prevents misalignment when text wraps */}
               <div className="relative z-10">
-                <h3 className="text-2xl font-medium leading-snug">
+                <h3 className="h-[72px] text-2xl font-light leading-snug">
                   {account.titleParts.map((part, j) =>
                     part.gold ? (
-                      <span key={j} className="text-[#f5c42f]">{part.text}</span>
+                      <span key={j} className="text-[#F5C842]">{part.text}</span>
                     ) : (
                       <span key={j}>{part.text}</span>
                     )
                   )}
                 </h3>
-                <p className="mt-4 h-[72px] text-sm leading-relaxed text-white/80">
+
+                {/* Description — fixed height so photo starts at same point */}
+                <p className="h-[96px] text-sm font-semibold leading-relaxed text-white/90">
                   {account.description}
                 </p>
               </div>
 
               {/* Photo */}
-              <div className="relative z-10 mt-8 h-[220px] w-full shrink-0 overflow-hidden rounded-xl">
+              <div className="relative z-10 mt-8 h-[280px] w-full shrink-0 overflow-hidden rounded-xl">
                 <Image
                   src={account.image}
                   alt={account.titleParts.map((p) => p.text).join("")}
@@ -99,7 +103,7 @@ export default function PersonalBanking() {
 
               {/* CTA */}
               <div className="relative z-10 mt-8">
-                <button className="rounded-md bg-[#f5c42f] px-8 py-3 font-semibold text-[#000059] transition hover:opacity-90">
+                <button className="rounded-lg bg-[#F5C842] px-8 py-4 font-semibold text-black transition hover:opacity-90">
                   Learn More
                 </button>
               </div>

@@ -37,7 +37,6 @@ const items = [
   },
 ];
 
-// Arrow button as inline SVG — no image file needed
 function ArrowButton() {
   return (
     <button
@@ -77,10 +76,16 @@ export default function DigitalBanking() {
         </div>
 
         {/* Cards */}
-        <div className="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
-          {items.map((item) => (
-            <div key={item.title} className="flex flex-col">
-              <h3 className="mb-5 text-2xl font-medium">{item.title}</h3>
+        <div className="mt-14 grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-3">
+          {items.map((item, i) => (
+            <div
+              key={item.title}
+              className={`flex flex-col ${
+                i === items.length - 1 ? "sm:col-span-2 lg:col-span-1" : ""
+              }`}
+            >
+              {/* Title — fixed height prevents misalignment */}
+              <h3 className="mb-5 h-[40px] text-2xl font-medium">{item.title}</h3>
 
               {/* Image */}
               <div className="relative overflow-hidden rounded-xl">
@@ -94,8 +99,8 @@ export default function DigitalBanking() {
                 <ArrowButton />
               </div>
 
-              {/* Description */}
-              <p className="mt-5 text-sm leading-relaxed text-white/80">
+              {/* Description — fixed height keeps spacing consistent */}
+              <p className="mt-5 h-[72px] text-sm leading-relaxed text-white/80">
                 {item.description}
               </p>
             </div>
